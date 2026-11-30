@@ -33,7 +33,7 @@ Never print a secret, key, password or token. Report variable names only, and wr
 
 ## Start
 
-Inspect this Expo project and report its bundle ID (permanent once uploaded), build number (must rise on every build), permissions, privacy manifest, privacy-sensitive APIs, account flows including Sign in with Apple if another social login exists, icons, build configuration and likely review gaps. Do not enrol, pay, upload a build or submit anything. Cite file paths and separate verified facts from questions the user must answer.
+Inspect this Expo project and report its bundle ID (permanent once uploaded), build number (must rise on every build), permissions, privacy manifest, privacy-sensitive APIs, account flows including whether Apple's login-services rule applies, icons, build configuration and likely review gaps. Do not enrol, pay, upload a build or submit anything. Cite file paths and separate verified facts from questions the user must answer.
 
 ## 1. Enrol in the Apple Developer Program
 
@@ -47,9 +47,9 @@ Done when: the Apple Developer Program membership is active.
 
 🤝 BOTH
 
-EAS signs in to your Apple account and creates certificates and profiles, then builds on Apple hardware. The bundle ID you ship is permanent, and every later build needs a higher build number. (Setting ios.infoPlist.ITSAppUsesNonExemptEncryption to false in app.json if your app only uses standard HTTPS avoids Apple's export-compliance prompt on every build.) Ask the AI to validate configuration first; run the authenticated build yourself.
+EAS signs in to your Apple account and creates certificates and profiles, then builds on Apple hardware. Before building, check Apple's current minimum Xcode and iOS SDK versions and confirm the EAS build image meets them. The bundle ID you ship is permanent, and every later build needs a higher build number. (Setting ios.infoPlist.ITSAppUsesNonExemptEncryption to false in app.json if your app only uses standard HTTPS avoids Apple's export-compliance prompt on every build.) Ask the AI to validate configuration first; run the authenticated build yourself.
 
-Task: Inspect app.json/app.config and eas.json for an App Store production build. Check the bundle ID, build number, permissions, export compliance (ITSAppUsesNonExemptEncryption), icons and production profile. The bundle ID cannot change after the first upload, and every later build needs a higher build number. Propose only required edits; do not run EAS or access an account.
+Task: Inspect app.json/app.config and eas.json for an App Store production build. Check the bundle ID, build number, the EAS image against Apple's current Xcode and iOS SDK requirements, permissions, export compliance (ITSAppUsesNonExemptEncryption), icons and production profile. The bundle ID cannot change after the first upload, and every later build needs a higher build number. Propose only required edits; do not run EAS or access an account.
 
 ```
 npm install -g eas-cli
@@ -58,7 +58,7 @@ eas build:configure
 eas build --platform ios --profile production
 ```
 
-Done when: you validated the config, including a bundle ID that can stay forever and a build number higher than any build already uploaded, and the user's cloud build finished successfully.
+Done when: you validated the bundle ID, build number and EAS build image against Apple's current requirements, and the user's cloud build finished successfully.
 
 ## 3. Create the app record in App Store Connect
 
@@ -72,13 +72,13 @@ Done when: the app record exists in App Store Connect with the same bundle ID as
 
 👤 YOU
 
-The build appears in App Store Connect after Apple finishes processing it, usually within the hour.
+This uploads the build to App Store Connect. Once processing finishes, the build is available in TestFlight. You submit it for App Review separately in App Store Connect.
 
 ```
 eas submit --platform ios
 ```
 
-Done when: the build shows as processed in App Store Connect.
+Done when: the processed build appears in TestFlight.
 
 ## 5. Test with TestFlight
 
@@ -102,9 +102,9 @@ Done when: the description, keywords, screenshots, URLs, age rating and App Priv
 
 🤝 BOTH
 
-Give reviewers a demo account if there is sign-in. If the app offers Google or any other social login, it also needs Sign in with Apple, using Apple's own button. Account deletion must delete the account, not only hide it. The build needs a privacy manifest for Apple's required-reason APIs (in Expo, the ios.privacyManifests setting). Ask the AI to audit common rejection risks (crashes, placeholder content, thin web wrappers and missing account deletion), then test each finding yourself. Read the current guidelines before submitting.
+Give reviewers a demo account if there is sign-in. If people use a third-party login for their main app account, check Apple's guideline 4.8 for exceptions. When the rule applies, offer an equivalent login that collects only name and email, lets users hide their email, and does not track app interactions for ads without consent. Sign in with Apple is one option. Account deletion must delete the account, not only hide it. The build needs a privacy manifest for Apple's required-reason APIs (in Expo, the ios.privacyManifests setting). Ask the AI to audit common rejection risks (crashes, placeholder content, thin web wrappers and missing account deletion), then test each finding yourself. Read the current guidelines before submitting.
 
-Task: Audit this app for common App Review blockers. Check sign-in, including Sign in with Apple beside any other social login and using Apple's button, account deletion that really deletes the account, the privacy manifest for required-reason APIs, placeholder content, broken links, permissions and web-wrapper behavior. Return a prioritized checklist with file paths and manual tests.
+Task: Audit this app for common App Review blockers. Check whether guideline 4.8 applies to the primary account and whether the equivalent login meets its requirements. Also check account deletion that really deletes the account, the privacy manifest for required-reason APIs, placeholder content, broken links, permissions and web-wrapper behavior. Return a prioritized checklist with file paths and manual tests.
 
 Done when: every review blocker on your list is fixed or tested by the user, and a demo account is ready if there is sign-in.
 
@@ -112,7 +112,7 @@ Done when: every review blocker on your list is fixed or tested by the user, and
 
 👤 YOU
 
-Add the build to the version and press Submit for Review. Before that, accept the latest agreement under Agreements, Tax, and Banking. Set Digital Services Act trader status, or the app stays unavailable in the EU. Choose to release automatically after approval or by hand. If rejected, the message in Resolution Center says which guideline; fix it and resubmit.
+Confirm that the listing, screenshots, privacy answers, and reviewer access are ready. Choose the processed build and decide whether to release automatically after approval or by hand. Check that the required agreements are active and set Digital Services Act trader status if you want to publish in the EU. Then submit the version for App Review. If rejected, the message in Resolution Center says which guideline; fix it and resubmit.
 
 Done when: the latest agreement is accepted, EU trader status is set or the user has chosen to skip the EU for now, and the version is submitted for review, or approved and released.
 

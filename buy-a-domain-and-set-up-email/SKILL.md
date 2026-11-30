@@ -6,7 +6,7 @@ description: Buy a domain and get email on it. Buy yourname.com, point it at you
 # Buy a domain and get email on it
 
 From Vibe to Dev (https://www.vibetodev.com/). Guide with official links: https://www.vibetodev.com/guides/buy-a-domain-and-set-up-email
-Time: 1 hour, plus up to a day for DNS. Cost: About $10–20 a year for a .com; email from free (forwarding) to a few dollars a month per mailbox.
+Time: About 1 hour of setup. Mail DNS can take up to 72 hours to update. Cost: About $10–20 a year for a .com; email from free (forwarding) to a few dollars a month per mailbox.
 
 Product names in this skill (hosts, databases, payment, email, error-tracking and AI tools) are examples only. First find out what this project actually uses, from its code, config and package files, and apply each step to that. If a step names a tool the project doesn't use, do the equivalent step for the tool it does use; if the user hasn't picked one yet, offer the options and let them choose. This skill works in any AI coding agent (Claude Code, Cursor, Codex, Copilot and others). If it names one tool's command, folder or file, use your agent's equivalent.
 
@@ -60,9 +60,9 @@ Done when: the user has picked a name and checked it is available and not someon
 
 👤 YOU
 
-Cloudflare Registrar sells at cost with no markup; Namecheap and Porkbun are popular too. Compare the renewal price, not the first-year price. Turn on auto-renew, WHOIS privacy (usually free) and two-factor sign-in on the registrar account: whoever holds this login owns your domain. One catch: a domain bought at Cloudflare must keep Cloudflare as its DNS, so in the next step you add records there instead of switching nameservers.
+Cloudflare Registrar sells at cost with no markup; Namecheap and Porkbun are popular too. Compare the renewal price, not the first-year price. Turn on auto-renew, WHOIS privacy (usually free) and two-factor sign-in on the registrar account: whoever holds this login owns your domain. One catch: a domain bought at Cloudflare must keep Cloudflare as its DNS, so in the next step you add records there instead of switching nameservers. Verify the registrant email when the registrar sends the link.
 
-Done when: the domain is bought, with auto-renew, WHOIS privacy and two-factor sign-in turned on.
+Done when: the domain is bought, with auto-renew, WHOIS privacy and two-factor sign-in turned on, and the registrant email is verified.
 
 ## 3. Point it at your site
 
@@ -78,7 +78,7 @@ Done when: both the bare domain and www load the site over HTTPS.
 
 👤 YOU
 
-Only receiving? Free forwarding (Cloudflare Email Routing, which needs your DNS on Cloudflare, or your registrar's forwarding) sends hello@yourname.com to your existing Gmail. Forwarding only receives: a reply from Gmail still goes out as your Gmail address, and Cloudflare Email Routing cannot send. Need to send as hello@yourname.com? Google Workspace or Zoho Mail. Pick one provider: a domain should have one set of MX records.
+Only receiving? Free forwarding (Cloudflare Email Routing, which needs your DNS on Cloudflare, or your registrar's forwarding) sends hello@yourname.com to your existing Gmail. With Cloudflare Email Routing, verify your destination inbox before adding the forwarding rule. Forwarding only receives: a reply from Gmail still goes out as your Gmail address, and Cloudflare Email Routing cannot send. Need to send as hello@yourname.com? Google Workspace or Zoho Mail. Pick one provider: a domain should have one set of MX records.
 
 Done when: the user has chosen forwarding or real mailboxes, and one provider. If they need to send as the domain, they chose a real mailbox, not forwarding.
 
@@ -86,9 +86,9 @@ Done when: the user has chosen forwarding or real mailboxes, and one provider. I
 
 👤 YOU
 
-The email provider gives you a TXT record to prove you own the domain and MX records that route incoming mail to it. Add them exactly as shown at whoever runs your DNS, then press verify in the provider.
+The email provider gives you a TXT record to prove you own the domain and MX records that route incoming mail to it. Add them at your DNS provider using the exact values shown. Then complete the email provider's verification and activation steps. Google Workspace, for example, also asks you to activate Gmail in the Admin console.
 
-Done when: the provider shows the domain as verified and MX records are in DNS.
+Done when: the provider shows the domain as verified and mail is active. For forwarding, the destination inbox is verified.
 
 ## 6. Add SPF, DKIM and DMARC so you do not land in spam
 

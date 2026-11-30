@@ -55,9 +55,9 @@ Done when: the user has at least 12 testers lined up, knows that an opt-out rest
 
 🤝 BOTH
 
-Google Play takes an .aab file. The package name you ship is permanent. Each new upload needs a higher version code than the one already on Play, or Play rejects the file. First ask the AI to inspect and validate the Expo configuration. Then run the account and cloud-build commands yourself; they can upload code and use paid service quotas.
+Google Play takes an .aab file. Check the current target API requirement before building. New phone apps must currently target Android 16 (API 36) or higher. Make sure your Expo SDK and build settings meet it. The package name you ship is permanent. Each new upload needs a higher version code than the one already on Play, or Play rejects the file. First ask the AI to inspect and validate the Expo configuration. Then run the account and cloud-build commands yourself; they can upload code and use paid service quotas.
 
-Task: Inspect app.json/app.config and eas.json for a Google Play production build. Check the package ID, version code, permissions, icons and production profile. The package name cannot change after the first upload, and every later upload needs a higher version code. Propose the smallest required edits, but do not run EAS or access an account.
+Task: Inspect app.json/app.config and eas.json for a Google Play production build. Check the package ID, version code, target Android API, permissions, icons and production profile. Compare the target API with the current Google Play requirement. The package name cannot change after the first upload, and every later upload needs a higher version code. Propose the smallest required edits, but do not run EAS or access an account.
 
 ```
 npm install -g eas-cli
@@ -66,7 +66,7 @@ eas build:configure
 eas build --platform android --profile production
 ```
 
-Done when: you validated the config, including a package name that can stay forever and a version code higher than any build already on Play, and the user ran the cloud build and has a .aab file.
+Done when: you validated the config, including the required target API, the package name and the version code, and the user has a production .aab file.
 
 ## 4. Create the app in Play Console
 
@@ -100,11 +100,8 @@ Done when: the listing has a short and full description, the icon, the feature g
 
 👤 YOU
 
-Testing → Closed testing → create a release and upload the .aab by hand in the console. Add your testers' emails, save the list, and send them the opt-in link (note: the opt-in link only works after your first closed-testing release finishes Google's initial review). To upload from your terminal instead, create a Google service-account key and give it access in Play Console (the Expo submit page walks through it). By default eas submit puts the build on the internal testing track, which is not the closed test that counts toward production access. To target the closed test, set "track": "alpha" in the android part of your eas.json submit profile, or upload that build by hand.
+Testing → Closed testing → create a release and upload the .aab by hand in the console. Add your testers' emails, save the list, and send them the opt-in link (note: the opt-in link only works after your first closed-testing release finishes Google's initial review). For an optional CLI upload, follow Expo's guide to set up a service account and choose the closed track before running the command. The default EAS submission goes to internal testing, which does not count toward production access. For Play's default closed track, set "track": "alpha" in the android part of your eas.json submit profile. For a custom track, use its track name. Verify the release appears under Closed testing before inviting testers.
 
-```
-eas submit --platform android
-```
 
 Done when: the build is on the closed testing track (not internal) and testers have opted in.
 
@@ -112,9 +109,9 @@ Done when: the build is on the closed testing track (not internal) and testers h
 
 👤 YOU
 
-After the 14 days, answer Google's questions about your test and apply for production access. Review usually takes a few days. Then roll out, starting with a percentage of users if you want a safety margin.
+If your account requires a closed test, apply for production access after the qualifying 14 days and answer Google's questions. Once you have access, review the production release and choose the countries or regions where it should go live. The first release reaches users in every selected market. Percentage rollouts are available for later updates.
 
-Done when: the test ran 14 days, production access is approved, and the release is rolling out.
+Done when: production access is approved and the first release is rolling out to the selected countries or regions. If a closed test was required, it met Google's current rule.
 
 ## Finish every session with a status report
 

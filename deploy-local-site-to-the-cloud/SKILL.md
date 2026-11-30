@@ -130,29 +130,29 @@ Done when: skip if there is no database; otherwise a hosted database exists, mig
 
 🤝 BOTH
 
-In Vercel: Add New → Project → choose the repository. The framework is detected for you. Ask the AI which variable names are required, then copy their values yourself into Environment Variables (including DATABASE_URL from the step before) and press Deploy. Set each name for Production and for Preview. Names the framework copies into the browser, such as those starting with NEXT_PUBLIC_, are fixed at build time, so changing one means deploying again. Never paste secret values into the chat.
+In Vercel: Add New → Project → choose the repository. The framework is detected for you. Ask the AI which variable names are required, then copy their values yourself into Environment Variables (including DATABASE_URL from the step before) and press Deploy. Set each name for Production and Preview. Use a separate test database and test credentials in Preview. Names the framework copies into the browser, such as those starting with NEXT_PUBLIC_, are fixed at build time, so changing one means deploying again. Never paste secret values into the chat.
 
-Task: Inspect the code and produce a deployment checklist of required environment-variable names, where each is used and whether it is needed at build time or runtime. Mark names the framework inlines into the browser, such as NEXT_PUBLIC_. Those are fixed at build time, so a change needs a new deploy. Tell me to set every name on both Production and Preview. Do not read or print their values.
+Task: Inspect the code and produce a deployment checklist of required environment-variable names, where each is used and whether it is needed at build time or runtime. Mark names the framework inlines into the browser, such as NEXT_PUBLIC_. Those are fixed at build time, so a change needs a new deploy. Tell me which names to set in Production and Preview and which need separate test values. Do not read or print their values.
 
-Done when: you listed every required environment variable name, marked which are baked in at build time, and the user confirms each is set on the host for Production and for Preview.
+Done when: you listed every required environment variable name, marked which are baked in at build time, and the user confirms each is set on the host, with test values in Preview where needed.
 
 ## 7. Open it and read the logs
 
 🤝 BOTH
 
-You get an address like your-app.vercel.app. Click through the main journey. If something fails, copy the relevant redacted log lines to the AI and ask it to diagnose before changing code.
+Open the live address in a private browser window and try the main user journey. If you chose Netlify and the site asks you to sign in to Netlify, check the project's visibility settings. If something fails, copy the relevant redacted log lines to the AI and ask it to diagnose before changing code.
 
 Task: If the build or runtime fails and I paste redacted deployment logs: explain the likely root cause, what evidence supports it and the smallest safe fix. Ask for any missing context instead of guessing.
 
-Done when: the user opened the public URL and the main journey works; any errors are diagnosed from redacted logs.
+Done when: the user opened the public URL in a private browser window and the main journey works; any errors are diagnosed from redacted logs.
 
 ## 8. Ship by pushing
 
 👤 YOU
 
-From now on every push to main deploys to the live site, and every other branch gets its own preview address. If a release breaks the site, use the host's rollback (on Vercel: Deployments → an earlier deployment → Instant Rollback / Promote to Production) to bring the last good version back while you fix it.
+Check which branch your host uses for production (often main). Push changes to a separate branch, test its preview address, and merge when ready to deploy to the live site. If a release breaks the site, use the host's rollback (on Vercel: Deployments → an earlier deployment → Instant Rollback / Promote to Production) to bring the last good version back while you fix it.
 
-Done when: the user knows that a push to the main branch deploys, and where the host's rollback button is.
+Done when: the user knows which branch deploys to production, how to test a preview, and where the host's rollback button is.
 
 ## Finish every session with a status report
 
