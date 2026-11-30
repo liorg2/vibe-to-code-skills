@@ -13,11 +13,13 @@ Agent Skills (`SKILL.md`) from [Vibe to Dev](https://www.vibetodev.com): the pac
 
 ## Install
 
-**One command** (any agent, via [skills.sh](https://skills.sh)), run in your project folder:
+With Node.js installed, open a terminal in your project folder and run the [skills.sh](https://skills.sh) installer.
 
 ```bash
 npx skills add liorg2/vibe-to-code-skills
 ```
+
+Choose the skills and supported coding agents to install them for when prompted.
 
 **By hand:** copy a skill's `SKILL.md` into your project:
 

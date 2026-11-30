@@ -1,6 +1,7 @@
 ---
 name: publish-an-app-on-the-app-store
-description: Publish your app on the Apple App Store. From an Expo app to the App Store without owning a Mac: developer program, cloud build, TestFlight, listing and App Review. Use when the user says "publish to the App Store", "iOS release", "TestFlight", "App Store Connect", "App Review rejected", "submit my iPhone app".
+description: >-
+  Publish your app on the Apple App Store. From an Expo app to the App Store without owning a Mac: developer program, cloud build, TestFlight, listing and App Review. Use when the user says "publish to the App Store", "iOS release", "TestFlight", "App Store Connect", "App Review rejected", "submit my iPhone app".
 ---
 
 # Publish your app on the Apple App Store
