@@ -1,6 +1,6 @@
 # vibe-to-code-skills
 
-Agent Skills (`SKILL.md`) from [Vibe to Dev](https://www.vibetodev.com): the pack on [/claude-skills](https://www.vibetodev.com/claude-skills), plus the lab end-of-step skill. They work in Claude Code, Cursor, Codex and any agent that reads `SKILL.md`.
+Agent Skills (`SKILL.md`) from [Vibe to Dev](https://www.vibetodev.com): the five skills on [/claude-skills](https://www.vibetodev.com/claude-skills). They work in Claude Code, Cursor, Codex and any agent that reads `SKILL.md`.
 
 | Folder | What it does |
 | --- | --- |
@@ -9,15 +9,16 @@ Agent Skills (`SKILL.md`) from [Vibe to Dev](https://www.vibetodev.com): the pac
 | `buy-a-domain-and-set-up-email` | Buy a domain, point DNS/HTTPS, and set up email on it |
 | `publish-an-app-on-google-play` | Expo → Google Play |
 | `publish-an-app-on-the-app-store` | Expo → App Store |
-| `lab-check` | End-of-step `/lab-check` routine for the app labs |
 
 ## Install
 
-**One command** (any agent, via [skills.sh](https://skills.sh)), run in your project folder:
+With Node.js installed, open a terminal in your project folder and run the [skills.sh](https://skills.sh) installer.
 
 ```bash
 npx skills add liorg2/vibe-to-code-skills
 ```
+
+Choose the skills and supported coding agents to install them for when prompted.
 
 **By hand:** copy a skill's `SKILL.md` into your project:
 

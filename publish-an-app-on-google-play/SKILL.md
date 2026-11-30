@@ -1,6 +1,7 @@
 ---
 name: publish-an-app-on-google-play
-description: Publish your app on Google Play. From an Expo app on your phone to a listing on Google Play: developer account, build, testing track, store listing and review. Use when the user says "publish to Google Play", "Play Store", "Android release", "upload my app", ".aab", "closed testing", "Data safety form", "Play Console".
+description: >-
+  Publish your app on Google Play. From an Expo app on your phone to a listing on Google Play: developer account, build, testing track, store listing and review. Use when the user says "publish to Google Play", "Play Store", "Android release", "upload my app", ".aab", "closed testing", "Data safety form", "Play Console".
 ---
 
 # Publish your app on Google Play
