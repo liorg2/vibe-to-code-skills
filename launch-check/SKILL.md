@@ -1,5 +1,6 @@
 ---
 name: launch-check
+license: MIT
 disable-model-invocation: true
 description: Run the 30-item pre-launch checklist for a vibe-coded website or app against this project. Use when the user says "launch check", "ready to launch", or asks if the app is safe to show to real clients.
 ---

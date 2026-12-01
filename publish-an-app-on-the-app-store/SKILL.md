@@ -1,5 +1,6 @@
 ---
 name: publish-an-app-on-the-app-store
+license: MIT
 description: >-
   Publish your app on the Apple App Store. From an Expo app to the App Store without owning a Mac: developer program, cloud build, TestFlight, listing and App Review. Use when the user says "publish to the App Store", "iOS release", "TestFlight", "App Store Connect", "App Review rejected", "submit my iPhone app".
 ---
@@ -14,7 +15,8 @@ Product names in this skill (hosts, databases, payment, email, error-tracking an
 ## Rules
 
 - Inspect first, explain in plain language, one step at a time. Don't move to the next step until this one's "Done when" is true.
-- Never create paid resources, push, deploy or submit without asking. The user does every account, payment and final-publish click.
+- Before taking or guiding the user through an action that could incur charges, explain the known upfront and recurring charges, renewal terms, usage limits, and any unknown costs. Wait for explicit user approval before proceeding.
+- Get explicit user approval before changing live settings, pushing, deploying, or submitting. The user handles account setup, payments, and final publication.
 - Each step is marked:
   - 👤 YOU: only the user can do this (account, payment, identity or a dashboard). Explain it, then wait.
   - 🤖 AI: you do this in the project, within the rules above.

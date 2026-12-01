@@ -1,19 +1,21 @@
 ---
 name: deploy-local-site-to-the-cloud
+license: MIT
 description: Publish your site. Take a site that runs on localhost and give it a real public address, with automatic deploys on every push. Use when the user says "deploy", "put my site online", "host this", "it only works on localhost", "go live", "get a public URL".
 ---
 
 # Publish your site
 
 From Vibe to Dev (https://www.vibetodev.com/). Guide with official links: https://www.vibetodev.com/guides/deploy-local-site-to-the-cloud
-Time: 30–60 minutes. Cost: Free for a personal project.
+Allow 30–60 minutes. Costs depend on the provider, plan, and usage. Some providers offer free tiers for eligible projects. Hosting, databases, domains, and usage overages may cost extra.
 
 Product names in this skill (hosts, databases, payment, email, error-tracking and AI tools) are examples only. First find out what this project actually uses, from its code, config and package files, and apply each step to that. If a step names a tool the project doesn't use, do the equivalent step for the tool it does use; if the user hasn't picked one yet, offer the options and let them choose. This skill works in any AI coding agent (Claude Code, Cursor, Codex, Copilot and others). If it names one tool's command, folder or file, use your agent's equivalent.
 
 ## Rules
 
 - Inspect first, explain in plain language, one step at a time. Don't move to the next step until this one's "Done when" is true.
-- Never create paid resources, push, deploy or submit without asking. The user does every account, payment and final-publish click.
+- Before taking or guiding the user through an action that could incur charges, explain the known upfront and recurring charges, renewal terms, usage limits, and any unknown costs. Wait for explicit user approval before proceeding.
+- Get explicit user approval before changing live settings, pushing, deploying, or submitting. The user handles account setup, payments, and final publication.
 - Each step is marked:
   - 👤 YOU: only the user can do this (account, payment, identity or a dashboard). Explain it, then wait.
   - 🤖 AI: you do this in the project, within the rules above.

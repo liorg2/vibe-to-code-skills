@@ -12,6 +12,8 @@ Agent Skills (`SKILL.md`) from [Vibe to Dev](https://www.vibetodev.com): the fiv
 
 ## Install
 
+The skills are free to use and provided as is under the [MIT License](LICENSE). The license explains the limits of the maintainers’ liability. AI tools, hosting, domains, email, app-store accounts, builds, and APIs may charge their own fees. You are responsible for checking provider pricing, reviewing and approving changes to your projects and accounts, and paying charges incurred on your accounts.
+
 With Node.js installed, open a terminal in your project folder and run the [skills.sh](https://skills.sh) installer.
 
 ```bash
@@ -20,7 +22,7 @@ npx skills add liorg2/vibe-to-code-skills
 
 Choose the skills and supported coding agents to install them for when prompted.
 
-**By hand:** copy a skill's `SKILL.md` into your project:
+To install by hand, copy the whole skill folder into the appropriate location so it includes its license and any agent settings.
 
 | Agent | Put it at |
 | --- | --- |
@@ -32,11 +34,11 @@ No agent support for skills? Paste the file into the chat.
 
 ## Use
 
-Ask in plain words, for example "run the launch check" or "put my site online". `launch-check` only runs when you ask for it by name. Skills read your project and report first; they ask before anything that costs money, pushes or publishes.
+Ask in plain words, for example "put my site online". Invoke `launch-check` by name in agents that support explicit invocation. In Codex, use `$launch-check`. The skills inspect your project first. They require your explicit approval before actions that could incur charges, change live settings, push, deploy, or publish.
 
 ## Files
 
-Each skill is one `SKILL.md`. Launch-check also ships `SKILL.public.md` for signed-out visitors.
+Each skill folder contains a `SKILL.md` and a copy of the license. Launch-check also ships `SKILL.public.md` for signed-out visitors and invocation settings for Codex.
 
 The site repo pulls this repository's **`main`** branch into `data/skills` on install, `dev`, and `build`. Edit skills here; do not keep a second copy in the site or labs repos.
 
