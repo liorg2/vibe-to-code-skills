@@ -1,10 +1,10 @@
 # vibe-to-code-skills
 
-Agent Skills (`SKILL.md`) from [Vibe to Dev](https://www.vibetodev.com): the five skills on [/claude-skills](https://www.vibetodev.com/claude-skills). They work in Claude Code, Cursor, Codex and any agent that reads `SKILL.md`.
+Agent Skills (`SKILL.md`) from [Vibe to Dev](https://www.vibetodev.com): the five skills on [/agent-skills](https://www.vibetodev.com/agent-skills). They work in Claude Code, Cursor, Codex and any agent that reads `SKILL.md`.
 
 | Folder | What it does |
 | --- | --- |
-| `launch-check` | 30-item pre-launch checklist (full + signed-out `SKILL.public` cuts) |
+| `launch-check` | 30-item pre-launch checklist |
 | `deploy-local-site-to-the-cloud` | Take a localhost site to a public URL with automatic deploys |
 | `buy-a-domain-and-set-up-email` | Buy a domain, point DNS/HTTPS, and set up email on it |
 | `publish-an-app-on-google-play` | Expo → Google Play |
@@ -22,7 +22,7 @@ npx skills add liorg2/vibe-to-code-skills
 
 Choose the skills and supported coding agents to install them for when prompted.
 
-To install by hand, copy the whole skill folder into the appropriate location so it includes its license and any agent settings.
+To install by hand, download and extract the skill ZIP from the site or copy the skill folder from this repo. Put the whole folder into the appropriate location so it includes its license and any agent settings.
 
 | Agent | Put it at |
 | --- | --- |
@@ -38,7 +38,9 @@ Ask in plain words, for example "put my site online". Invoke `launch-check` by n
 
 ## Files
 
-Each skill folder contains a `SKILL.md` and a copy of the license. Launch-check also ships `SKILL.public.md` for signed-out visitors and invocation settings for Codex.
+Each skill folder contains a `SKILL.md` and a copy of the MIT license. The launch check and deployment guide also include a `references/cloud-providers.md` lookup for provider-specific settings. Keep the two standalone copies in sync when updating that lookup.
+
+Launch check requires explicit invocation in Claude Code and Codex. Its `disable-model-invocation` frontmatter is an intentional Claude Code extension that strict Agent Skills validators may flag. Codex uses `launch-check/agents/openai.yaml` for the same policy. Install or download the whole folder to keep these files together.
 
 The site repo pulls this repository's **`main`** branch into `data/skills` on install, `dev`, and `build`. Edit skills here; do not keep a second copy in the site or labs repos.
 
