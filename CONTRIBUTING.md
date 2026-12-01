@@ -1,0 +1,10 @@
+# Contributing
+
+Thanks for helping. Keep changes small and focused.
+
+- **Fix or improve a skill:** open a pull request against `main`. Edit the skill's `SKILL.md`.
+- Use short, plain language. Require explicit user approval before actions that could incur charges, change live settings, push, deploy, or publish.
+- **Never** put real keys, tokens or personal data in a skill or an example.
+- **New skill or big change?** Open an issue first so we can agree on it.
+
+Every pull request is reviewed and merged by the maintainer. Changes on `main` go live on [vibetodev.com](https://www.vibetodev.com) with the next site build.
